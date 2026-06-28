@@ -1,6 +1,27 @@
-<toolbar />
-<hero-section />
-<about-section />
-<work-section />
-<cta-section />
-<app-footer />
+<div class="p-5 md:p-0">
+  <div
+    class="pointer-events-none fixed inset-y-0 w-px bg-[var(--border-color)] hidden lg:block left-[max(1.25rem,calc(50%-20rem))]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none fixed inset-y-0 w-px bg-[var(--border-color)] hidden lg:block right-[max(1.25rem,calc(50%-20rem))]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="mx-auto flex min-h-svh max-w-xl flex-col gap-16 py-16">
+    <div class="flex min-w-0 flex-col gap-6 text-sm leading-loose">
+      <div>
+        <h1 class="text-2xl font-bold">Maciej Pliszek</h1>
+        <p class="font-light text-stone-400">Software Dev</p>
+      </div>
+
+      <app-about />
+
+      <div>
+        <h2 class="text-xl">Keyboard Glossary</h2>
+      </div>
+
+      <div><h2 class="text-xl">Projects</h2></div>
+    </div>
+  </div>
+</div>
