@@ -30,7 +30,7 @@
 }
 
 .dark-theme {
-  --background-color: #121212;
+  --background-color: #000000;
   --surface-color: #1e1e1e;
   --surface-variant: rgba(30, 30, 30, 0.5);
   --text-primary: #e0e0e0;

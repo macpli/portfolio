@@ -1,10 +1,10 @@
 import { Component } from "@angular/core";
-import { About } from "../about/about";
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: "app-home",
   standalone: true,
-  imports: [About],
+  imports: [RouterLink],
   templateUrl: "./home.component.html",
   styleUrl: "./home.component.css",
 })

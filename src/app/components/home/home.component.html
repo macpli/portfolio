@@ -1,12 +1,10 @@
 <div class="p-5 md:p-0">
   <div
-    class="pointer-events-none fixed inset-y-0 w-px bg-[var(--border-color)] hidden lg:block left-[max(1.25rem,calc(50%-20rem))]"
-    aria-hidden="true"
-  ></div>
+    class="pointer-events-none fixed inset-y-0 w-px bg-[var(--border-color)] hidden lg:block left-[max(1.25rem,calc(50%-35rem))]"
+    aria-hidden="true"></div>
   <div
-    class="pointer-events-none fixed inset-y-0 w-px bg-[var(--border-color)] hidden lg:block right-[max(1.25rem,calc(50%-20rem))]"
-    aria-hidden="true"
-  ></div>
+    class="pointer-events-none fixed inset-y-0 w-px bg-[var(--border-color)] hidden lg:block right-[max(1.25rem,calc(50%-35rem))]"
+    aria-hidden="true"></div>
 
   <div class="mx-auto flex min-h-svh max-w-xl flex-col gap-16 py-16">
     <div class="flex min-w-0 flex-col gap-6 text-sm leading-loose">
@@ -15,13 +13,24 @@
         <p class="font-light text-stone-400">Software Dev</p>
       </div>
 
-      <app-about />
+      <p>Hello, there. My name is Maciej. I am a software dev and I like to create stuff. Here I will share some of
+        thing that I work on in my spare time.</p>
+
+      <br>
+      <a routerLink="about">click here if you would like to learn more about me.</a>
 
       <div>
         <h2 class="text-xl">Keyboard Glossary</h2>
+        <p>Keyboards are a big passion of mine. Besides being a hobby which allows for an endless customization they are also a <i>tool</i> of my profession. So why settle for a mediocre one?</p>
+
+        <br>
+        <a routerLink="glossary">click here if you would like to learn more about my keyboards</a>
       </div>
 
-      <div><h2 class="text-xl">Projects</h2></div>
+      <div>
+        <h2 class="text-xl">Projects</h2>
+        <p>The project I am currently working on is my <i>homelab.</i> The goal of this project is to create a <i>homelab</i> with a cluster that will allow me to selfhost a couple of services and also extend my knowledge in the DevOps field.</p>
+      </div>
     </div>
   </div>
 </div>
