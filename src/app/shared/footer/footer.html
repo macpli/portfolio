@@ -1,0 +1,30 @@
+<footer class="border-t border-[var(--border-color)]">
+  <div
+    class="mx-auto flex max-w-xl flex-col gap-3 py-8 text-xs text-[var(--text-secondary)] sm:flex-row sm:items-center sm:justify-between">
+    <p class="tabular-nums">© {{ currentYear }} Maciej Pliszek</p>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <a
+        routerLink="/"
+        class="transition-colors hover:text-[var(--text-primary)]">
+        macpli.com
+      </a>
+      <span aria-hidden="true" class="text-[var(--border-color)]">·</span>
+      <a
+        href="https://github.com/macpli"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[var(--text-primary)]">
+        GitHub ↗
+      </a>
+      <span aria-hidden="true" class="text-[var(--border-color)]">·</span>
+      <button
+        type="button"
+        (click)="toggleTheme()"
+        [attr.aria-label]="themeService.isDarkMode() ? 'Switch to light theme' : 'Switch to dark theme'"
+        class="cursor-pointer transition-colors hover:text-[var(--text-primary)]">
+        {{ themeService.isDarkMode() ? 'Light' : 'Dark' }}
+      </button>
+    </div>
+  </div>
+</footer>
