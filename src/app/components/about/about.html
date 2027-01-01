@@ -2,94 +2,27 @@
   <app-back-button></app-back-button>
 </div>
 
+<app-page-intro
+  title="About"
+  subtitle="Maciej Pliszek · Software Developer, Poland"
+  description="I am a frontend-biased fullstack developer. I mainly work within the TypeScript ecosystem - Angular, React, Next.js, NestJS - but I also have experience in C# and .NET. During my studies I have been exposed to low-level programming, C/C++ and working on a multitude of microcontrollers. Even though these are not part of my core skillset, they have broadened my knowledge and understanding of Computer Science." />
+
+  
 <div class="flex min-w-0 flex-col gap-12 text-sm leading-relaxed">
   <!-- Career -->
   <section class="flex flex-col gap-6">
-    <h1 class="text-xl font-semibold tracking-tight">Career</h1>
+    <h2 class="text-xl font-semibold tracking-tight">Career</h2>
 
     <ol class="relative border-l border-[var(--border-color)] ml-1.5 pl-6 flex flex-col gap-8">
-      <li class="relative flex flex-col gap-2">
-        <span
-          class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-[var(--text-secondary)] bg-[var(--background-color)]"
-          aria-hidden="true"></span>
-        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
-          <div>
-            <h2 class="font-medium text-[var(--text-primary)]">Fullstack Developer</h2>
-            <p class="text-xs text-[var(--text-secondary)]">Comarch · ERP Sector, Logistics Department</p>
-          </div>
-          <span class="text-xs tabular-nums text-[var(--text-secondary)] shrink-0">Jul 2025</span>
-        </div>
-        <p class="text-[var(--text-secondary)]">
-          Worked in an agile Scrum environment on a complex ERP system, building and maintaining features across the stack.
-        </p>
-        <div class="flex flex-wrap gap-1.5 pt-0.5">
-          <span class="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">Angular</span>
-          <span class="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">.NET</span>
-          <span class="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">Scrum</span>
-        </div>
-      </li>
-
-      <li class="relative flex flex-col gap-2">
-        <span
-          class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-[var(--text-secondary)] bg-[var(--background-color)]"
-          aria-hidden="true"></span>
-        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
-          <div>
-            <h2 class="font-medium text-[var(--text-primary)]">Front-End Training Program</h2>
-            <p class="text-xs text-[var(--text-secondary)]">EPAM · 8-week program</p>
-          </div>
-          <span class="text-xs tabular-nums text-[var(--text-secondary)] shrink-0">2024 – 2025</span>
-        </div>
-        <p class="text-[var(--text-secondary)]">
-          Focused on practical front-end projects in an agile international team while finishing my Master's degree (the app I built during my thesis is available on my GitHub).
-        </p>
-        <div class="flex flex-wrap gap-1.5 pt-0.5">
-          <span class="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">React</span>
-          <span class="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">Agile</span>
-        </div>
-      </li>
-
-      <li class="relative flex flex-col gap-2">
-        <span
-          class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-[var(--text-secondary)] bg-[var(--background-color)]"
-          aria-hidden="true"></span>
-        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
-          <div>
-            <h2 class="font-medium text-[var(--text-primary)]">Fullstack Developer Intern</h2>
-            <p class="text-xs text-[var(--text-secondary)]">Part-time</p>
-          </div>
-          <span class="text-xs tabular-nums text-[var(--text-secondary)] shrink-0">Aug 2023 – Jul 2024</span>
-        </div>
-        <p class="text-[var(--text-secondary)]">
-          Transitioned to a part-time internship after the apprenticeship, continuing fullstack development while completing my Bachelor's and starting my Master's degree.
-        </p>
-      </li>
-
-      <li class="relative flex flex-col gap-2">
-        <span
-          class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-[var(--text-secondary)] bg-[var(--background-color)]"
-          aria-hidden="true"></span>
-        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
-          <div>
-            <h2 class="font-medium text-[var(--text-primary)]">Apprentice Fullstack Developer</h2>
-            <p class="text-xs text-[var(--text-secondary)]">Production systems</p>
-          </div>
-          <span class="text-xs tabular-nums text-[var(--text-secondary)] shrink-0">Jul 2023</span>
-        </div>
-        <p class="text-[var(--text-secondary)]">
-          Started my professional career during my Bachelor's degree maintaining legacy production projects in .NET before moving on to modern web applications in Angular.
-        </p>
-        <div class="flex flex-wrap gap-1.5 pt-0.5">
-          <span class="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">.NET</span>
-          <span class="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">Angular</span>
-        </div>
-      </li>
+      @for (entry of careerEntries; track (entry.role ?? entry.organization ?? '') + entry.period) {
+        <li app-career-entry [entry]="entry"></li>
+      }
     </ol>
   </section>
 
   <!-- Education -->
   <section class="flex flex-col gap-6 border-t border-[var(--border-color)] pt-10">
-    <h1 class="text-xl font-semibold tracking-tight">Education</h1>
+    <h2 class="text-xl font-semibold tracking-tight">Education</h2>
 
     <div class="flex flex-col divide-y divide-[var(--border-color)]">
       <article class="flex flex-col gap-1.5 pb-6">

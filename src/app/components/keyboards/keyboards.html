@@ -2,58 +2,23 @@
   <app-back-button></app-back-button>
 </div>
 
+<app-page-intro
+  title="Keyboard Glossary"
+  description="A collection of keyboards I own and use - from electrocapacitive Topre boards to custom mechanical builds." />
+
 <div class="flex min-w-0 flex-col gap-6 text-sm leading-loose">
-  <card
-      title="HHKB Proffesional Hybrid Type-S"
-      subtitle="60% · Topre"
-      meta="Daily Driver"
-      imageUrl=""
-      description="Compact, silenced, can be used via bluetooth with up to four devices which makes it a great daily driver."
-      [specs]="[
-        { label: 'Switches', value: 'Topre, silenced' },
-        { label: 'Keycaps', value: 'Stock' },
-        { label: 'Plate', value: 'Stock' },
-      ]"
-      [tags]="['HHKB', 'Electrocapacitive']" />
-
-      <card
-      title="Realforce R1"
-      subtitle="TKL · Topre"
-      meta="Workhorse"
-      imageUrl=""
-      description="Has everything it needs and nothing more. Amazing workhorse."
-      [specs]="[
-        { label: 'Switches', value: 'Topre' },
-        { label: 'Keycaps', value: 'Stock' },
-        { label: 'Plate', value: 'Stock' },
-      ]"
-      [tags]="['TKL', 'Electrocapacitive']" />
-
-      <card
-      title="Bauer Lite"
-      subtitle="65% · Gasket mount"
-      meta="Budget"
-      imageUrl=""
-      description="Compact, "
-      [specs]="[
-        { label: 'Switches', value: 'Cherry Ergo Clear' },
-        { label: 'Keycaps', value: 'GMK Oblivion' },
-        { label: 'Plate', value: 'Polycarbonate' },
-        { label: 'PCB', value: 'Hotswap'}
-      ]"
-      [tags]="['65%', 'Tactile', 'QMK']" />
-
-      <card
-      title="TKD Cycle-8"
-      subtitle="TKL · Gasket mount"
-      meta="Aluminium"
-      imageUrl=""
-      description="Great value, all aluminium body "
-      [specs]="[
-        { label: 'Switches', value: 'Gateron Yellow' },
-        { label: 'Keycaps', value: '' },
-        { label: 'Plate', value: 'Polycarbonate' },
-        { label: 'PCB', value: 'Hotswap'}
-      ]"
-      [tags]="['TKL', 'Linear', 'QMK']" />
+  @for (keyboard of keyboards; track keyboard.title) {
+    <card
+      [title]="keyboard.title"
+      [subtitle]="keyboard.subtitle"
+      [meta]="keyboard.meta"
+      [imageUrl]="keyboard.imageUrl"
+      [imageAlt]="keyboard.imageAlt ?? ''"
+      [description]="keyboard.description"
+      [specs]="keyboard.specs ?? []"
+      [tags]="keyboard.tags ?? []"
+      [routerLink]="keyboard.routerLink"
+      [href]="keyboard.href"
+      [linkLabel]="keyboard.linkLabel ?? 'View'" />
+  }
 </div>

@@ -1,27 +1,94 @@
 <app-detail-layout
   title="Homelab Cluster"
   subtitle="Self-hosted infrastructure"
-  meta="In Progress"
+  meta="Finished"
   [specs]="specs"
   [tags]="['Kubernetes', 'Docker', 'Linux']"
-  href="https://github.com/..."
-  linkLabel="GitHub">
+ >
   <h2>Overview</h2>
   <p>
     The goal of this project is to build a multi-node homelab cluster for self-hosting services and gaining hands-on DevOps experience.
   </p>
 
+  <h2>Description</h2>
+  <p><i>What is the reason behind this project?</i></p>
+  
+  <br>
+  
+  <p>
+    There are two parts to the answer. Firstly, I already had experience with creating apps but I never knew how to 'deploy' an app. At work we had professionals who focused on that, and in personal projects - I just couldn't be bothered (or maybe I felt overwhelmed?). But I felt like I lacked that part of knowledge and skill to be a complete Engineer. That's when I tried deploying an app - Keebit - using Vercel and Railway. I learned a lot and it worked. That is until the free credit ran out and I had to pay. And that's the second part. I knew if I had the required knowledge and skills I could deploy the apps on the gear I already have and not pay a subscription. Also the idea of going from creating a blank project to manually deploying it on the Internet felt magical to me and I knew I had to experience that.
+  </p>
+
   <h2>Goals</h2>
   <ul>
+    <li>Gather and set up hardware.</li>
+    <li>Reuse as much old equipment as possible.</li>
     <li>Run self-hosted services reliably on a multi-node cluster.</li>
     <li>Practice container orchestration, networking, and automated deployments.</li>
     <li>Document the hardware setup, architecture, and lessons learned.</li>
   </ul>
 
-  <!-- Add images anywhere using <figure>:
+  <h2>The setup process</h2>
+  <p>After a lot of research I knew I had to go with Proxmox and had to get a 'server' as I didn't want to sacrifice my main machine. I managed to get a used HP EliteDesk 800 G5 SFF with i7 8700 and 16GB of RAM - no drives though. This machine felt like it was a great starting point - good enough to try everything I wanted and not too expensive to later regret if the plans didn't turn out. At that point lack of disks was not a problem as I had a couple of spare disks lying around and I even scavenged a 512GB NVMe from a laptop I no longer used. Besides that a 1TB hard drive and 1TB 2.5" SATA SSD were mounted for a total of ~2.5TB raw space.</p>
+
+  <br>
+  <p>With the server ready I went on to set up Proxmox and created my first VM. Step by step I have installed Tailscale and started setting up containers: Jellyfin and qBittorrent. Annnnnd? And for a long time that was it. Quite frankly creating that simple setup, learning and tinkering with the server was taking all my spare time. After I got the streaming working on my and my fiancée's devices I set my focus on upgrading the local network. Sadly, nothing besides RJ45s and a power strip could be reused. The ISP's router couldn't handle high traffic and I wanted a high speed connection between my workstation, the server and the whole wired network in general. So I got:</p>
+  <ul>
+    <li>Router - TP-Link Archer AXE75</li>
+    <li>Switch - TP-Link TL-SG108-M2 8 x 2.5 Gb/s</li>
+    <li>Network card - TP-Link TX201 2.5 Gb/s</li>
+  </ul>
+
+  <p>At this point I also went through old gear at my home and I have found an abandoned 2012 Mac Mini - the last 'open' Mac Mini which you can upgrade. It already had 16GB of DDR3 RAM, 256GB SSD and 1TB hard drive so no upgrade was needed. This has opened the doors to another goal - a multi-node setup.</p>
+  
+  <br>
+  <p>I have set everything up with the new gear in a TV stand. That's when I realised, that even though the new router was an upgrade, it had one caveat - 1 Gb/s LAN ports. The initial configuration had to be modified as my workstation (which is in a different room) was plugged into the router. I had to get a long, flat ethernet cable and neatly route it to the living room as there's no ethernet cable in the wall between the living room and bedroom. One could argue that it could stay as is because the internet speeds are below 1 gig but I have set a goal of having 2.5 gig local connection between my machines so that's what I did. Below you can see the current result of the homelab:</p>
+
+  <ul>
+    <li>EliteDesk 800 G5 SFF i7-8700 16GB DDR4 RAM 2.5TB storage</li>
+    <li>Mac Mini Intel i7-3615QM 16GB DDR3 RAM 1.25TB storage</li>
+    <li>2.5Gb/s infrastructure</li>
+  </ul>
+
   <figure>
-    <img src="/your-image.png" alt="Homelab rack" />
+    <img src="/homelab-1.png" alt="Homelab rack" />
     <figcaption>Current cluster setup.</figcaption>
   </figure>
-  -->
+
+  <p>The setup might not be the most practical or clean but I used the empty space I had and also the only ethernet port to the network is behind the TV. I was thinking about getting a server rack but couldn't justify it with the current gear.</p>
+
+  <h2>More services</h2>
+  <p>Around December I had more spare time and I have fundamentally reworked the setup on my servers. So far the second node was basically idle at all times, just keeping a backup of family photos. There's also a Debian VM that I have tinkered with as a remote dev workspace - it didn't turn out too well, was a bit too slow and laggy. So I knew I had to find a use for this node. But firstly I reworked the first node. I set up an Immich container with a user for me and my fiancée. Besides that, Jellyfin and qBittorrent have been moved to work alongside the arr-stack. Lastly, I finally configured a dashboard - Glance. For now with simple widgets to see if all services are up and running. It also monitors the services on the second node.</p>
+
+  <figure>
+    <img src="/dashboard.png" alt="Glance dashboard" />
+    <figcaption>Glance dashboard</figcaption>
+  </figure>
+
+  <p>Then the second node. Because the first node is running all private services, it would be a great idea for the second node to run the public services. So that's what I did. A suite of services for monitoring, analytics and deployment of applications. 
+  </p>
+  <ul>
+    <li>Deployment: Dokploy</li>
+    <li>Downdetector: Uptime Kuma</li>
+    <li>Server Monitoring: Beszel</li>
+    <li>Analytics: Umami</li>
+  </ul>
+
+  <p>At this point I also got my first domain - macpli.com, and have configured cloudflared on the second node.</p>
+
+    <figure>
+    <img src="/diagram.png" alt="Homelab network diagram" />
+    <figcaption>Diagram via draw.io</figcaption>
+  </figure>
+
+  <p>This diagram as well as this page for now serve as a sort of documentation for the homelab.</p>
+
+  <h2>Self hosting</h2>
+  <p>The hosting infrastructure has been prepared on node 2 and this very portfolio is the first project meant to be deployed on my own infrastructure so if you are reading this there's a high chance that this goal has been achieved as well.</p>
+
+  <h2>Outcome</h2>
+  <p>This whole endeavour has turned out to be great. A big chunk of my free time in 2026 has been spent on this project and I have learned a lot about networking hardware, Linux, Docker, Docker Compose, self-hosting and the DevOps side of software engineering. I still feel like I am at the start of this rabbit hole called <i>Homelabbing</i>. </p>
+
+  <h2>What's next</h2>
+  <p>Both nodes still have some resources available so doors are open for new services, however I don't want to host something just for the sake of hosting it. I definitely need to configure automatic backups. A NAS would also be ideal as currently I have no RAID configured and the disks are running standalone for now. But in the current economy getting new drives and having redundancy is <b>very</b> costly so we shall see how it turns out. Also I am looking at a potential server rack setup at my family house to help organize the infrastructure there - my father has a lot of miscellaneous devices in the network and currently they occupy a lot of space on desks. If it turns out well I might look for a server rack for my homelab to have a place to grow.</p>
 </app-detail-layout>
