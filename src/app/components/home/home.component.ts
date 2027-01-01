@@ -1,25 +1,11 @@
-import { Component } from '@angular/core';
-import { ToolbarComponent } from '../toolbar/toolbar.component';
-import { HeroSectionComponent } from '../hero-section/hero-section.component';
-import { AboutSectionComponent } from '../about-section/about-section.component';
-import { WorkSectionComponent } from '../work-section/work-section.component';
-import { CtaSectionComponent } from '../cta-section/cta-section.component';
-import { FooterComponent } from '../footer/footer.component';
+import { Component } from "@angular/core";
+import {RouterLink} from '@angular/router';
 
 @Component({
-  selector: 'app-home',
+  selector: "app-home",
   standalone: true,
-  imports: [
-    ToolbarComponent,
-    HeroSectionComponent,
-    AboutSectionComponent,
-    WorkSectionComponent,
-    CtaSectionComponent,
-    FooterComponent
-  ],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  imports: [RouterLink],
+  templateUrl: "./home.component.html",
+  styleUrl: "./home.component.css",
 })
-export class HomeComponent {
-
-}
+export class HomeComponent {}

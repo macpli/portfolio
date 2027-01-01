@@ -1,0 +1,82 @@
+<article
+  [class.cursor-pointer]="!!routerLink()"
+  class="group relative overflow-hidden rounded-lg border border-[var(--border-color)] bg-[var(--background-color)] transition-colors duration-200 hover:border-[var(--text-secondary)] focus-within:border-[var(--text-secondary)]">
+  @if (imageUrl()) {
+    <div class="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-color)] bg-[var(--surface-color)]">
+      <img
+        [src]="imageUrl()"
+        [alt]="imageAlt() || title()"
+        loading="lazy"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+    </div>
+  }
+
+  <div class="flex flex-col gap-3 p-5 text-sm leading-relaxed">
+    <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+      <div>
+        <h2 class="font-medium text-[var(--text-primary)]">
+          @if (routerLink()) {
+            <a
+              [routerLink]="routerLink()"
+              class="inline-flex items-center gap-1.5 after:absolute after:inset-0 focus:outline-none">
+              {{ title() }}
+              <span
+                class="text-xs text-[var(--text-secondary)] transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true">→</span>
+            </a>
+          } @else {
+            {{ title() }}
+          }
+        </h2>
+        @if (subtitle()) {
+          <p class="text-xs text-[var(--text-secondary)]">{{ subtitle() }}</p>
+        }
+      </div>
+      @if (meta()) {
+        <span class="shrink-0 text-xs tabular-nums text-[var(--text-secondary)]">{{ meta() }}</span>
+      }
+    </div>
+
+    @if (description()) {
+      <p class="text-[var(--text-secondary)]">{{ description() }}</p>
+    }
+
+    @if (specs().length) {
+      <dl class="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[var(--border-color)] pt-3 text-xs">
+        @for (spec of specs(); track spec.label) {
+          <div class="flex flex-col">
+            <dt class="text-[11px] text-[var(--text-secondary)]">{{ spec.label }}</dt>
+            <dd class="text-[var(--text-primary)]">{{ spec.value }}</dd>
+          </div>
+        }
+      </dl>
+    }
+
+    <ng-content />
+
+    @if (tags().length || href()) {
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        @if (tags().length) {
+          <div class="flex flex-wrap gap-1.5">
+            @for (tag of tags(); track tag) {
+              <span
+                class="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
+                {{ tag }}
+              </span>
+            }
+          </div>
+        }
+
+        @if (href()) {
+          <a
+            [href]="href()"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative z-10 ml-auto text-xs text-[var(--text-primary)] underline decoration-[var(--border-color)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)]">
+            {{ linkLabel() }} ↗
+          </a>
+        }
+      </div>
+    }
+  </div>
+</article>
