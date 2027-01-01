@@ -1,0 +1,63 @@
+<span
+  class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-[var(--text-secondary)] bg-[var(--background-color)]"
+  aria-hidden="true"></span>
+
+@if (entry().roles?.length) {
+  <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+    <h2 class="font-medium text-[var(--text-primary)]">{{ entry().organization }}</h2>
+    <span class="text-xs tabular-nums text-[var(--text-secondary)] shrink-0">{{ entry().period }}</span>
+  </div>
+
+  <ol class="relative mt-1 ml-1 border-l border-[var(--border-color)] pl-5 flex flex-col gap-5">
+    @for (subRole of entry().roles; track subRole.role + subRole.period) {
+      <li class="relative flex flex-col gap-1.5">
+        <span
+          class="absolute -left-[23.5px] top-2 h-1.5 w-1.5 rounded-full border border-[var(--text-secondary)] bg-[var(--background-color)]"
+          aria-hidden="true"></span>
+
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+          <h3 class="font-medium text-[var(--text-primary)]">{{ subRole.role }}</h3>
+          <span class="text-xs tabular-nums text-[var(--text-secondary)] shrink-0">{{ subRole.period }}</span>
+        </div>
+
+        <p class="text-[var(--text-secondary)]">{{ subRole.description }}</p>
+
+        @if (subRole.tags?.length) {
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            @for (tag of subRole.tags; track tag) {
+              <span
+                class="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
+                {{ tag }}
+              </span>
+            }
+          </div>
+        }
+      </li>
+    }
+  </ol>
+} @else {
+  <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+    <div>
+      <h2 class="font-medium text-[var(--text-primary)]">{{ entry().role }}</h2>
+      @if (entry().organization) {
+        <p class="text-xs text-[var(--text-primary)]">{{ entry().organization }}</p>
+      }
+    </div>
+    <span class="text-xs tabular-nums text-[var(--text-secondary)] shrink-0">{{ entry().period }}</span>
+  </div>
+
+  @if (entry().description) {
+    <p class="text-[var(--text-secondary)]">{{ entry().description }}</p>
+  }
+
+  @if (entry().tags?.length) {
+    <div class="flex flex-wrap gap-1.5 pt-0.5">
+      @for (tag of entry().tags; track tag) {
+        <span
+          class="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
+          {{ tag }}
+        </span>
+      }
+    </div>
+  }
+}

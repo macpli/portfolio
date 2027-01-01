@@ -1,0 +1,26 @@
+<div class="mb-10">
+  <app-back-button></app-back-button>
+</div>
+
+<app-page-intro
+  title="Projects"
+  description="Things I build and experiment with in my spare time - from self-hosted infrastructure to web apps." />
+
+<div class="flex min-w-0 flex-col gap-6 text-sm leading-loose">
+  <card title="Homelab Cluster" subtitle="Self-hosted infrastructure" meta="Finished"
+    description="Multi-node cluster for self-hosting services and practicing DevOps."
+    [tags]="['Networking', 'Docker', 'Linux', 'DevOps']" 
+    routerLink="/projects/homelab" 
+    />
+
+    <card 
+      title="Keebit" 
+      subtitle="Inventorying app for custom keyboards"
+      description="Track and visualize your keyboard collection."
+      [tags]="['TypeScript', 'Next.js', 'Keyboards']" 
+      routerLink="/projects/keebit"
+      href="https://github.com/macpli/keebit" 
+      linkLabel="GitHub"
+    />
+
+</div>

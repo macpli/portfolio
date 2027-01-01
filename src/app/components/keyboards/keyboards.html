@@ -1,0 +1,24 @@
+<div class="mb-10">
+  <app-back-button></app-back-button>
+</div>
+
+<app-page-intro
+  title="Keyboard Glossary"
+  description="A collection of keyboards I own and use - from electrocapacitive Topre boards to custom mechanical builds." />
+
+<div class="flex min-w-0 flex-col gap-6 text-sm leading-loose">
+  @for (keyboard of keyboards; track keyboard.title) {
+    <card
+      [title]="keyboard.title"
+      [subtitle]="keyboard.subtitle"
+      [meta]="keyboard.meta"
+      [imageUrl]="keyboard.imageUrl"
+      [imageAlt]="keyboard.imageAlt ?? ''"
+      [description]="keyboard.description"
+      [specs]="keyboard.specs ?? []"
+      [tags]="keyboard.tags ?? []"
+      [routerLink]="keyboard.routerLink"
+      [href]="keyboard.href"
+      [linkLabel]="keyboard.linkLabel ?? 'View'" />
+  }
+</div>

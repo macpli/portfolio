@@ -1,0 +1,71 @@
+<div class="mb-10">
+  <app-back-button></app-back-button>
+</div>
+
+<article class="flex min-w-0 flex-col gap-8">
+  <header class="flex flex-col gap-3">
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-[var(--text-primary)]">{{ title() }}</h1>
+        @if (subtitle()) {
+          <p class="text-sm text-[var(--text-secondary)]">{{ subtitle() }}</p>
+        }
+      </div>
+      @if (meta()) {
+        <span class="shrink-0 text-xs tabular-nums text-[var(--text-secondary)]">{{ meta() }}</span>
+      }
+    </div>
+
+    @if (tags().length || href()) {
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        @if (tags().length) {
+          <div class="flex flex-wrap gap-1.5">
+            @for (tag of tags(); track tag) {
+              <span
+                class="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
+                {{ tag }}
+              </span>
+            }
+          </div>
+        }
+
+        @if (href()) {
+          <a
+            [href]="href()"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ml-auto text-xs text-[var(--text-primary)] underline decoration-[var(--border-color)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)]">
+            {{ linkLabel() }} ↗
+          </a>
+        }
+      </div>
+    }
+  </header>
+
+  @if (imageUrl()) {
+    <div class="overflow-hidden rounded-lg border border-[var(--border-color)] bg-[var(--surface-color)]">
+      <img
+        [src]="imageUrl()"
+        [alt]="imageAlt() || title()"
+        class="h-auto w-full object-cover" />
+    </div>
+  }
+
+  @if (specs().length) {
+    <dl class="grid grid-cols-2 gap-x-6 gap-y-3 border-y border-[var(--border-color)] py-4 text-xs sm:grid-cols-3">
+      @for (spec of specs(); track spec.label) {
+        <div class="flex flex-col gap-0.5">
+          <dt class="text-[11px] text-[var(--text-secondary)]">{{ spec.label }}</dt>
+          <dd class="text-[var(--text-primary)]">{{ spec.value }}</dd>
+        </div>
+      }
+    </dl>
+  }
+
+  <div
+    [class.border-t]="!specs().length"
+    [class.pt-8]="!specs().length"
+    class="detail-body flex flex-col gap-5 border-[var(--border-color)] text-sm leading-loose text-[var(--text-secondary)]">
+    <ng-content />
+  </div>
+</article>
